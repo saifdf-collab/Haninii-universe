@@ -1,3 +1,4 @@
+
 const stage = document.getElementById("stage");
 const progress = document.getElementById("progress");
 const musicContainer = document.getElementById("musicContainer");
@@ -183,8 +184,9 @@ function showPuzzle4_1() {
   const choices = document.getElementById("starChoices");
 
   shuffled.forEach(value => {
-    choices.appendChild(button("⭐".repeat(value), e => {}, "choice-button"));
-    const b = choices.lastChild;
+    const b = button("⭐".repeat(value), () => {}, "choice-button");
+    choices.appendChild(b);
+
     b.addEventListener("click", () => {
       if (value === expected) {
         b.disabled = true;
@@ -237,10 +239,9 @@ function showPuzzle4_3() {
   const choices = document.getElementById("wordChoices");
 
   words.forEach(word => {
-    choices.appendChild(button(word, () => {
+    const b = button(word, () => {
       selected.push(word);
-      const b = [...choices.children].find(x => x.textContent === word && !x.disabled);
-      if (b) b.disabled = true;
+      b.disabled = true;
 
       if (selected.length === 3) {
         if (selected.join(" ") === correct.join(" ")) {
@@ -252,7 +253,9 @@ function showPuzzle4_3() {
           alert("حاولي مرة ثانية");
         }
       }
-    }, "choice-button"));
+    }, "choice-button");
+
+    choices.appendChild(b);
   });
 }
 
@@ -367,7 +370,17 @@ function saveAnswers() {
   }
 
   localStorage.setItem("haneenAnswers", JSON.stringify(answers));
+
   alert("انحفظت أجوبتج يا حلوة ❤️");
+
+  const content = document.getElementById("stageContent");
+  let nextButton = document.getElementById("continueJourney");
+
+  if (!nextButton) {
+    nextButton = button("نكمل رحلتنه", renderStage6);
+    nextButton.id = "continueJourney";
+    content.appendChild(nextButton);
+  }
 }
 
 function showAnswers() {
