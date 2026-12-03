@@ -1,44 +1,36 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d2b">
+  <meta name="theme-color" content="#080d27">
   <title>The Little Universe of Haneen</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="sky">
-    <div class="stars-layer" id="starsLayer"></div>
-    <div class="nebula nebula-one"></div>
-    <div class="nebula nebula-two"></div>
-  </div>
 
-  <main class="app-shell">
-    <header class="topbar">
-      <div class="brand">THE LITTLE UNIVERSE <span>✦</span></div>
-      <div class="date-label">03.12.2026</div>
+  <div class="stars-background" id="starsBackground"></div>
+
+  <main class="game">
+    <header>
+      <div class="small-title">03 · 12 · 2026</div>
+      <h1>The Little Universe of Haneen</h1>
+      <div class="progress" id="progress"></div>
     </header>
 
-    <div class="progress-wrap">
-      <div class="progress-track">
-        <div id="progressFill" class="progress-fill"></div>
+    <section id="stage">
+      <div class="welcome">
+        <div class="moon">☾</div>
+        <h2>أهلاً بنوتتي الصغيرة</h2>
+        <p>عندي إلج عالم صغير بين النجوم...</p>
+        <button id="startButton" class="main-button">نبلّش رحلتنه</button>
       </div>
-      <span id="progressText">البداية</span>
-    </div>
+    </section>
 
-    <section id="game" class="game-panel" aria-live="polite"></section>
-
-    <footer class="footer-note">
-      made with love, just for you <span>♡</span>
-    </footer>
+    <div id="musicContainer" class="music-container"></div>
+    <div class="footer">Made with love ✦</div>
   </main>
 
-  <div id="toast" class="toast" role="status"></div>
   <script src="script.js"></script>
 </body>
 </html>
